@@ -16,8 +16,8 @@ defaults:
     shell: bash
 
 jobs:
-  check:
-    name: check
+  ci:
+    name: ci
     runs-on: ubuntu-26.04
     timeout-minutes: 10
     permissions:
