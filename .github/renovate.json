@@ -3,6 +3,7 @@
     "extends": ["config:best-practices"],
     "automerge": true,
     "platformAutomerge": true,
+    "minimumReleaseAge": "3 days",
     "packageRules": [
         {
             "description": "Keep Node.js types aligned with the Node.js major in devEngines.runtime",
@@ -12,6 +13,11 @@
         {
             "matchUpdateTypes": ["major"],
             "automerge": false
+        },
+        {
+            "description": "Lock file maintenance has no release timestamp and would stay pending forever, so leave the check to pnpm",
+            "matchUpdateTypes": ["lockFileMaintenance"],
+            "minimumReleaseAge": null
         }
     ]
 }
