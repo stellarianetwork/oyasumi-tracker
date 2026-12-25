@@ -28,7 +28,14 @@ test("formatDisplayName shows the remaining time and keeps emoji during the brea
 
 test("formatDisplayName shows that the break is over and keeps emoji", () => {
     strictEqual(
-        formatDisplayName(breakInfoAt("2023-10-01T00:00:00"), currentDisplayName),
+        formatDisplayName(
+            breakInfoAt("2023-10-01T00:00:00"),
+            "夏休み 残0時間 (0%) \uFEFF:a:\uFEFF:b:",
+        ),
         "夏休み 終了 \uFEFF:a:\uFEFF:b:",
     );
+});
+
+test("formatDisplayName returns null after the break if the name was changed by hand", () => {
+    strictEqual(formatDisplayName(breakInfoAt("2023-10-01T00:00:00"), currentDisplayName), null);
 });
