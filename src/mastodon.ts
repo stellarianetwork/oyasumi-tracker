@@ -1,4 +1,4 @@
-import { createRestAPIClient } from "https://esm.sh/masto@6.2.0?bundle";
+import { createRestAPIClient } from "npm:masto@6.2.0";
 import { config } from "./config.ts";
 import { BreakInfo } from "./util/calculateBreakInfo.ts";
 
