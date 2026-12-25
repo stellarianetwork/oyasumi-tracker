@@ -1,6 +1,6 @@
-import { config } from "./config.ts";
+import type { Config } from "./config.ts";
 
-async function request(path: string, init: RequestInit = {}): Promise<unknown> {
+async function request(config: Config, path: string, init: RequestInit = {}): Promise<unknown> {
     const response = await fetch(new URL(path, config.MASTODON_HOST), {
         ...init,
         headers: { Authorization: `Bearer ${config.MASTODON_TOKEN}` },
@@ -12,15 +12,15 @@ async function request(path: string, init: RequestInit = {}): Promise<unknown> {
     return response.json();
 }
 
-export async function fetchDisplayName(): Promise<string> {
-    const account = (await request("/api/v1/accounts/verify_credentials")) as {
+export async function fetchDisplayName(config: Config): Promise<string> {
+    const account = (await request(config, "/api/v1/accounts/verify_credentials")) as {
         display_name: string;
     };
     return account.display_name;
 }
 
-export async function updateDisplayName(displayName: string): Promise<void> {
-    await request("/api/v1/accounts/update_credentials", {
+export async function updateDisplayName(config: Config, displayName: string): Promise<void> {
+    await request(config, "/api/v1/accounts/update_credentials", {
         method: "PATCH",
         body: new URLSearchParams({ display_name: displayName }),
     });

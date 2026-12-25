@@ -1,1 +1,5 @@
 saveExact: true
+# esbuildとworkerdのバイナリはOS別のoptionalDependenciesとして入るため、postinstallは実行しない
+allowBuilds:
+  esbuild: false
+  workerd: false

@@ -4,4 +4,4 @@
 
 私しか使わないだろうからメモだけ
 
-1. .env と Repository secrets, Repository variable は同じ内容を書くが、Repository secrets と Repository variable ではダブルクォーテーションは不要
+1. 休みの名前と期間は wrangler.jsonc の `vars` に書く。MASTODON_TOKEN だけは Cloudflare の Secret に登録し、手元で動かすときは .env にも書く

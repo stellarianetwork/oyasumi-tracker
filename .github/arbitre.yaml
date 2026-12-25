@@ -1,5 +1,1 @@
 profile: pedantic
-rules:
-  secrets-outside-env:
-    allow:
-      - MASTODON_TOKEN # 自分用のツールなので、Environmentには移さない
