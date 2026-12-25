@@ -1,0 +1,15 @@
+{
+    "$schema": "./node_modules/wrangler/config-schema.json",
+    "name": "oyasumi-tracker",
+    "main": "src/index.ts",
+    "compatibility_date": "2026-12-17",
+    "workers_dev": false,
+    "triggers": {
+        "crons": ["*/15 * * * *"],
+    },
+    // 休みの名前や期間はダッシュボードで管理する
+    "keep_vars": true,
+    "observability": {
+        "enabled": true,
+    },
+}

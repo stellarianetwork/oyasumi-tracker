@@ -1,15 +1,27 @@
-function requireEnv(key: string): string {
-    const value = process.env[key];
+export interface Env {
+    OYASUMI_NAME?: string;
+    OYASUMI_START?: string;
+    OYASUMI_END?: string;
+    MASTODON_HOST?: string;
+    MASTODON_TOKEN?: string;
+}
+
+export type Config = ReturnType<typeof loadConfig>;
+
+function requireEnv(env: Env, key: keyof Env): string {
+    const value = env[key];
     if (!value) {
         throw new Error(`Environment variable ${key} is not set`);
     }
     return value;
 }
 
-export const config = {
-    OYASUMI_NAME: requireEnv("OYASUMI_NAME"),
-    OYASUMI_START: new Date(requireEnv("OYASUMI_START")),
-    OYASUMI_END: new Date(requireEnv("OYASUMI_END")),
-    MASTODON_HOST: requireEnv("MASTODON_HOST"),
-    MASTODON_TOKEN: requireEnv("MASTODON_TOKEN"),
-} as const;
+export function loadConfig(env: Env) {
+    return {
+        OYASUMI_NAME: requireEnv(env, "OYASUMI_NAME"),
+        OYASUMI_START: new Date(requireEnv(env, "OYASUMI_START")),
+        OYASUMI_END: new Date(requireEnv(env, "OYASUMI_END")),
+        MASTODON_HOST: requireEnv(env, "MASTODON_HOST"),
+        MASTODON_TOKEN: requireEnv(env, "MASTODON_TOKEN"),
+    };
+}

@@ -4,4 +4,4 @@
 
 私しか使わないだろうからメモだけ
 
-1. .env と Repository secrets, Repository variable は同じ内容を書くが、Repository secrets と Repository variable ではダブルクォーテーションは不要
+1. .env と Cloudflare の Variables and Secrets は同じ内容を書くが、Variables and Secrets ではダブルクォーテーションは不要
