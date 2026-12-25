@@ -23,11 +23,10 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+      - uses: pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1 # v3.2.0
         with:
-          node-version-file: package.json
-          package-manager-cache: false
-      # 実行時の依存パッケージはないので、pnpm installはしない
+          # 実行時の依存パッケージはないので、Node.jsだけ用意する
+          install: false
       - run: node src/index.ts
         env:
           OYASUMI_NAME: ${{ vars.OYASUMI_NAME }}

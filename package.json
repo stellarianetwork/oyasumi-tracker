@@ -34,6 +34,5 @@
             "version": "26",
             "onFail": "download"
         }
-    },
-    "packageManager": "pnpm@12.30.1"
+    }
 }
