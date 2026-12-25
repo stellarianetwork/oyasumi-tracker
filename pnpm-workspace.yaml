@@ -1,4 +1,5 @@
 saveExact: true
+minimumReleaseAge: 4320
 # esbuildとworkerdのバイナリはOS別のoptionalDependenciesとして入るため、postinstallは実行しない
 allowBuilds:
   esbuild: false
