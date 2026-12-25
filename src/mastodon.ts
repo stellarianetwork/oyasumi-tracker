@@ -1,50 +1,27 @@
-import { createRestAPIClient } from "npm:masto@6.2.0";
 import { config } from "./config.ts";
-import { BreakInfo } from "./util/calculateBreakInfo.ts";
 
-function createClient() {
-    const client = createRestAPIClient({
-        url: config.MASTODON_HOST,
-        accessToken: config.MASTODON_TOKEN,
+async function request(path: string, init: RequestInit = {}): Promise<unknown> {
+    const response = await fetch(new URL(path, config.MASTODON_HOST), {
+        ...init,
+        headers: { Authorization: `Bearer ${config.MASTODON_TOKEN}` },
+        signal: AbortSignal.timeout(30_000),
     });
-
-    return client;
-}
-const zwnbsp = String.fromCharCode(parseInt("0xFEFF", 16));
-
-function extractEmojiFromDisplayName(displayName: string) {
-    return displayName.split(zwnbsp).slice(1);
-}
-
-function joinEmoji(emoji: string[]) {
-    return `${emoji.join(zwnbsp)}`;
-}
-
-function joinNameAndEmoji(name: string, emoji: string[]) {
-    return `${name} ${zwnbsp}${joinEmoji(emoji)}`;
-}
-
-export async function updateNameBreakInfoInName(breakInfo: BreakInfo) {
-    const client = createClient();
-    const { displayName: currentDisplayName } = await client.v1.accounts
-        .verifyCredentials();
-    const emoji = extractEmojiFromDisplayName(currentDisplayName);
-
-    if (
-        breakInfo.elapsedPercentage === 100
-    ) {
-        const displayName = joinNameAndEmoji(`${breakInfo.name} 終了`, emoji);
-        await client.v1.accounts.updateCredentials({ displayName });
-        return;
+    if (!response.ok) {
+        throw new Error(`${path} failed: ${response.status.toString()} ${await response.text()}`);
     }
+    return response.json();
+}
 
-    const displayName = joinNameAndEmoji(
-        [
-            breakInfo.name,
-            `残${breakInfo.humanReadableRemainingTime}`,
-            `(${(100 - breakInfo.elapsedPercentage).toFixed(0)}%)`,
-        ].join(" "),
-        emoji,
-    );
-    await client.v1.accounts.updateCredentials({ displayName });
+export async function fetchDisplayName(): Promise<string> {
+    const account = (await request("/api/v1/accounts/verify_credentials")) as {
+        display_name: string;
+    };
+    return account.display_name;
+}
+
+export async function updateDisplayName(displayName: string): Promise<void> {
+    await request("/api/v1/accounts/update_credentials", {
+        method: "PATCH",
+        body: new URLSearchParams({ display_name: displayName }),
+    });
 }

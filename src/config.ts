@@ -1,29 +1,15 @@
-import "jsr:@std/dotenv@0.225/load";
-
-function checkKeys<T>(o: { [K in keyof T]: T[K] | null | undefined }): {
-    [K in keyof T]: NonNullable<T[K]>;
-} {
-    const newObj: Partial<{ [K in keyof T]: NonNullable<T[K]> }> = {};
-    for (const key in o) {
-        const value = o[key];
-        if (value === null || value === undefined) {
-            throw new Error(`Environment variable ${key} is not set`);
-        }
-        newObj[key] = value;
+function requireEnv(key: string): string {
+    const value = process.env[key];
+    if (!value) {
+        throw new Error(`Environment variable ${key} is not set`);
     }
-    return newObj as { [K in keyof T]: NonNullable<T[K]> };
+    return value;
 }
 
-const configKeyValue = checkKeys({
-    OYASUMI_NAME: Deno.env.get("OYASUMI_NAME"),
-    OYASUMI_START: Deno.env.get("OYASUMI_START"),
-    OYASUMI_END: Deno.env.get("OYASUMI_END"),
-    MASTODON_HOST: Deno.env.get("MASTODON_HOST"),
-    MASTODON_TOKEN: Deno.env.get("MASTODON_TOKEN"),
-});
-
 export const config = {
-    ...configKeyValue,
-    OYASUMI_START: new Date(configKeyValue.OYASUMI_START),
-    OYASUMI_END: new Date(configKeyValue.OYASUMI_END),
+    OYASUMI_NAME: requireEnv("OYASUMI_NAME"),
+    OYASUMI_START: new Date(requireEnv("OYASUMI_START")),
+    OYASUMI_END: new Date(requireEnv("OYASUMI_END")),
+    MASTODON_HOST: requireEnv("MASTODON_HOST"),
+    MASTODON_TOKEN: requireEnv("MASTODON_TOKEN"),
 } as const;

@@ -1,4 +1,4 @@
-export type BreakInfo = {
+export interface BreakInfo {
     /**
      * 休みの名前
      */
@@ -18,7 +18,7 @@ export type BreakInfo = {
      * 0〜100の数値
      */
     elapsedPercentage: number;
-};
+}
 
 export function calculateBreakInfo({
     start,
@@ -31,7 +31,7 @@ export function calculateBreakInfo({
     currentDate?: Date;
     name: string;
 }): BreakInfo {
-    const currentTime = currentDate || new Date();
+    const currentTime = currentDate ?? new Date();
 
     // 現在時刻が開始時刻より前、または終了時刻より後の場合は特別なケース
 
@@ -63,7 +63,6 @@ export function calculateBreakInfo({
         name,
         remainingTime,
         elapsedPercentage: (elapsedBreakTime / totalBreakTime) * 100,
-        humanReadableRemainingTime: (remainingTime / 3600000).toFixed(0) +
-            `時間`,
+        humanReadableRemainingTime: (remainingTime / 3600000).toFixed(0) + `時間`,
     };
 }
