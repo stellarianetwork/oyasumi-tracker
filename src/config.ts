@@ -1,4 +1,4 @@
-import "https://deno.land/std@0.188.0/dotenv/load.ts";
+import "jsr:@std/dotenv@0.225/load";
 
 function checkKeys<T>(o: { [K in keyof T]: T[K] | null | undefined }): {
     [K in keyof T]: NonNullable<T[K]>;
