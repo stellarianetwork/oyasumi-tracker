@@ -7,12 +7,8 @@
     "triggers": {
         "crons": ["*/15 * * * *"],
     },
-    "vars": {
-        "OYASUMI_NAME": "冬休み",
-        "OYASUMI_START": "2026-12-25T20:00:00+09:00",
-        "OYASUMI_END": "2027-01-04T09:00:00+09:00",
-        "MASTODON_HOST": "https://stellaria.network",
-    },
+    // 休みの名前や期間はダッシュボードで管理する
+    "keep_vars": true,
     "observability": {
         "enabled": true,
     },
